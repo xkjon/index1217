@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f2e8"><title>养颗珍珠 · 窗边珍珠小店</title><link rel="stylesheet" href="style.css?v=35"><script defer src="matter.min.js"></script><script defer src="core.js?v=35"></script><script defer src="app.js?v=35"></script></head>
+<body>
+<main class="shop" id="shop">
+ <header class="header"><div><p class="eyebrow">BOBA & A LITTLE JOY</p><h1>养颗珍珠<span class="shop-subline">窗边珍珠小店<button id="shopRecordChip" class="shop-level-chip" type="button" aria-label="查看小店履历卡">Lv.1 窗边初开 · 已出 0 杯 ▾</button></span></h1></div><button class="icon-button" id="settingsBtn" aria-label="打开设置"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/></svg></button></header>
+ <section class="status"><div class="wallet"><span class="coin">✦</span><strong id="gold">150</strong><span>金币</span></div><button id="journalBtn" class="journal-link">珍珠手记 <span id="discoveryCount">4 / 6</span><span aria-hidden="true">↗</span></button></section>
+ <section class="scene" aria-label="可互动的奶茶杯">
+  <div class="scene-heading"><span class="tiny-dot"></span><button id="tempChip" class="temp-chip" aria-label="切换温度"><span id="tempIcon">☀️</span><span id="tempLabel">常温静置</span><span id="tempDeg" class="temp-deg">25°</span></button><button id="teaChip" class="temp-chip tea-chip" aria-label="选择茶底" aria-expanded="false" aria-controls="teaPanel"><span aria-hidden="true">🍵</span><span>茶底</span></button><span id="teaBoost" class="tea-boost" hidden></span><button id="photoBtn" class="scene-photo" aria-label="制作奶茶小票"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4Z"/><circle cx="12" cy="13" r="4"/></svg></button></div>
+  <div id="sceneLight" class="scene-light" aria-hidden="true"></div>
+  <canvas id="game" width="780" height="1020" tabindex="0" aria-label="拖动搅拌，点按珍珠，拖动吸管收获；也可使用下方收获按钮"></canvas>
+  <button id="cupCapacityBtn" class="cup-capacity" aria-label="升级杯子容量">10 / 16 颗</button>
+  <div class="scene-note" id="hint">轻轻戳一下，让珍珠和你打个招呼</div>
+  <button id="exitPhoto" hidden>返回小店</button>
+ </section>
+ <section class="goal" id="goalBar"><img id="goalIcon" src="brown.webp" alt=""><div><span class="section-label">下一项小发现</span><p id="goalText">原味小粉圆＋黑糖糖浆，一份最多3颗</p></div><button id="recipeBtn" aria-label="查看配方">↗</button></section>
+ <section class="order" id="orderCard" aria-label="今日小订单"><span class="order-tag">订单</span><span class="order-vip" id="orderVip" hidden>熟客</span><span class="order-item" id="orderItem1"><img id="orderIcon" src="plain.webp" alt=""><b class="order-count" id="orderCount1"></b></span><span class="order-item" id="orderItem2" hidden><img id="orderIcon2" src="berry.webp" alt="" hidden><b class="order-count" id="orderCount2"></b></span><span id="orderText">2 × 原味小粉圆</span><span class="order-progress" id="orderProgress">0/2</span><span class="order-bonus" id="orderBonus">+50金</span><button id="orderReroll" aria-label="换一单">换</button><span id="orderVoice" class="order-voice" hidden></span></section>
+ <section class="tea-panel" id="teaPanel" aria-label="茶底选择" hidden><div class="tea-scroll" id="teaScroll"></div></section>
+ <section class="tray" id="tray" aria-label="小料台" hidden><div class="tray-head"><span id="hotChip" class="hot-chip" hidden>热卖 ×1.5</span><button id="luckyChip" class="lucky-chip" type="button" aria-expanded="false" aria-haspopup="true"><span id="luckyLabel">幸运糖罐 0%</span><i class="lucky-q" aria-hidden="true">?</i></button><div class="lucky-pop" id="luckyPop" role="dialog" aria-label="幸运糖罐说明" hidden><strong id="luckyPopTitle">幸运糖罐（当前 0%）</strong><p>每次幼体成熟未突变时，都会自动攒一点好运。攒满 100% 后，下一颗成熟的幼体必出稀有珍珠！</p><p class="lucky-tip">❄️ 冷藏满格 → 必出「冰晶·晶晶」｜☀️ 常温/温热满格 → 必出「黄金·金豆」</p><div class="lucky-recipes" id="luckyRecipes"></div></div></div><p class="cycle-note">每晚 22:00 换新 · 怕你熬夜等零点</p><div class="tray-scroll">
+  <button class="tray-card" data-kind="brown" aria-label="投入黑糖糖浆，变出黑糖波霸"><img src="brown-sugar.webp" alt=""><strong>黑糖糖浆</strong><small>变出黑糖波霸</small><span>20金</span></button>
+  <button class="tray-card" data-kind="berry" aria-label="投入草莓果酱，变出草莓珍珠"><img src="berry.webp" alt=""><strong>草莓果酱</strong><small>变出草莓珍珠</small><span>40金</span></button>
+  <button class="tray-card" data-kind="taro" aria-label="投入香芋泥，变出香芋布丁"><img src="taro.webp" alt=""><strong>香芋泥</strong><small>变出香芋布丁</small><span>60金</span></button>
+  <button class="tray-card" data-kind="cloud" aria-label="投入鲜奶油，变出奶油云朵"><img src="cloud.webp" alt=""><strong>鲜奶油</strong><small>变出奶油云朵</small><span>80金</span></button>
+  <button class="tray-card" data-kind="twin" aria-label="魔法贴贴：消耗2颗成熟黑糖与20金币合成连体双胞胎"><img src="twin.webp" alt=""><strong>魔法贴贴</strong><span>20金</span></button>
+ </div></section>
+ <section class="counter" aria-label="制作与收获"><div class="actions">
+  <button id="feedBtn" class="capsule"><strong>撒点糖</strong><span id="feedLabel">免费 · 添1颗</span></button>
+  <button id="trayBtn" class="capsule"><strong>加料台</strong><span id="trayLabel">选配料</span></button>
+  <button id="harvestBtn" class="capsule harvest"><svg viewBox="0 0 32 32"><path d="M22 3 16 8v17M8 13h16l-2 15H10Z"/></svg><strong>收获一杯</strong><span id="harvestLabel">或拖吸管</span></button>
+ </div><p class="save-status" id="saveStatus">小店会自动保存，按自己的节奏来</p></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="levelup-card" id="shopLevelUp" role="status" aria-live="polite" hidden></div>
+<div class="onboarding" id="onboarding" hidden><div class="onboard-bubble" id="onboardBubble" role="status" aria-live="polite"><i class="onboard-tail" aria-hidden="true"></i><div class="onboard-top"><span class="onboard-step" id="onboardStepLabel">1 / 3</span><button type="button" class="onboard-skip" id="onboardSkip">跳过</button></div><p id="onboardText"></p></div></div>
+<div class="loading" id="loading"><div class="loading-card"><span class="eyebrow">WINDOWSIDE LAB</span><h2>正在准备今天的奶茶</h2><p id="loadMessage">珍珠和小糖罐马上就来</p><button id="retryBtn" hidden>重新加载</button></div></div>
+<dialog id="modal"><div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">BOBA NOTES</p><h2 id="modalTitle">珍珠手记</h2></div><button id="closeModal" class="icon-button" aria-label="关闭弹窗">×</button></div><div id="modalBody"></div></dialog>
+<script>window.addEventListener('error',function(e){if(!window.BobaGame){document.getElementById('loadMessage').textContent='小店未能启动。请确认 vendor 和 src 文件夹完整后重试。';document.getElementById('retryBtn').hidden=false;}});document.getElementById('retryBtn').onclick=function(){location.reload();};</script>
+</body></html>
